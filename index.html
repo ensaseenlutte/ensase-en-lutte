@@ -143,6 +143,24 @@
 </head>
 <body class="texture-overlay min-h-screen flex flex-col selection:bg-brand-red selection:text-white pb-24">
 
+    <!-- MODALE AVERTISSEMENT / FLASH AU CHARGEMENT -->
+    <div id="modal-disclaimer" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-brand-black border-2 border-brand-red max-w-lg w-full p-6 brutal-card space-y-4">
+            <span class="text-[10px] font-mono text-brand-red font-bold uppercase tracking-widest">/// Avertissement important</span>
+            <h2 class="font-pancarte text-2xl font-extrabold text-brand-cream">ATTENTION CECI N'EST PAS EENSASE</h2>
+            <p class="text-xs text-brand-cream/90 leading-relaxed font-light">
+                Ce site est la plateforme indépendante et autogérée du collectif <strong>ENSASE en lutte</strong>. 
+                Nous représentons exclusivement les étudiant·es mobilisé·es et en lutte, et non l'administration, les enseignant·es ou l'ensemble de l'école institutionnelle.
+            </p>
+            <p class="text-xs text-brand-cream/80 leading-relaxed font-light">
+                À ne pas confondre avec <strong>EENSASE</strong> (l'école, les plannings et l'institution). D'ailleurs, si tu cherchais le site officiel de l'école : <a href="https://eensase.vercel.app" target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold underline hover:text-amber-200">c'est par ici ↗</a>.
+            </p>
+            <button onclick="closeDisclaimer()" class="w-full brutal-btn py-3 text-xs uppercase font-bold tracking-wider">
+                J'ai compris, entrer sur la plateforme
+            </button>
+        </div>
+    </div>
+
     <!-- TICKER FIXÉ (GÉNÉRÉ DYNAMIQUEMENT SELON LA DATE DU JOUR) -->
     <div class="bg-brand-red text-brand-cream border-b-2 border-brand-cream overflow-hidden select-none z-50 fixed top-0 left-0 right-0 w-full"
          style="padding-top: max(16px, calc(10px + env(safe-area-inset-top))); padding-bottom: 9px;">
@@ -566,6 +584,30 @@
                 desc: "Palestine Saint-Étienne Cinéma (PaSTEC 2026), en partenariat avec Le Méliès, FRACBI, La Palestine sauvera le cinéma et BDS Sainté, présente une soirée ciné-débat :\n• Diffusion de 2 courts documentaires : « Still Playing » de Mohamed Mesbah et « Intersecting Memory » de Shayma' Awawdeh\n• Suivie d'un débat animé par BDS Sainté en présence de Nadine Naous (réalisatrice, membre du FRACBI et de « La Palestine sauvera le cinéma »)." 
             },
             { 
+                id: 'e25', 
+                day: '30', 
+                month: 'NOV', 
+                year: 2026,
+                weekLabel: 'Semaine du 30 novembre au 6 décembre 2026',
+                time: '18h00', 
+                title: "Cultures en Lutte : Assemblée Générale & Concerts", 
+                type: 'AG & CONCERT', 
+                place: "Solar (scène de Jazz), 7 avenue du Président Émile Loubet (La Comète), Saint-Étienne", 
+                desc: "Programme de la soirée Cultures en Lutte :\n• 18h00 : Assemblée Générale\n• 19h30 : Musiques Militantes\n• 20h30 : Concert d'ouverture\n• 21h00 : Jam session\nEntrée libre (adhésion au Solar obligatoire : 5 € ou adhésion soirée unique à 2 €)." 
+            },
+            { 
+                id: 'e26', 
+                day: '01', 
+                month: 'DEC', 
+                year: 2026,
+                weekLabel: 'Semaine du 30 novembre au 6 décembre 2026',
+                time: 'Matin', 
+                title: "Blocus au lycée Jean Monnet", 
+                type: 'BLOCUS & ACTION', 
+                place: "Lycée Jean Monnet, Saint-Étienne", 
+                desc: "Appel au blocus porté par l'Union des Lycéens de Jean Monnet (jeanmonnet_engage) : « Ce sera peut-être le dernier, alors on compte sur vous. Soyez présent et partagez l'information le plus possible. »" 
+            },
+            { 
                 id: 'e24', 
                 day: '01', 
                 month: 'DEC', 
@@ -576,6 +618,42 @@
                 type: 'GRÈVE & MANIF', 
                 place: "Saint-Étienne : Bourse du Travail (10h30) · Roanne : Devant le Tribunal (10h30)", 
                 desc: "Appel à la grève et à la manifestation porté par la CGT Loire pour défendre nos salaires, nos pensions et nos services publics :\n• Saint-Étienne : 10h30 devant la Bourse du Travail\n• Roanne : 10h30 devant le Tribunal" 
+            },
+            { 
+                id: 'e27', 
+                day: '04', 
+                month: 'DEC', 
+                year: 2026,
+                weekLabel: 'Semaine du 30 novembre au 6 décembre 2026',
+                time: '19h00', 
+                title: "Apér'Opéra pour Gaza — Soirée de soutien", 
+                type: 'CULTURE & SOLIDARITÉ', 
+                place: "Lieu Rouge, 15 Rue Georges Dupré, Saint-Étienne", 
+                desc: "Soirée de soutien à Gaza organisée par BDS Sainté et le Lieu Rouge : découverte de l'opéra avec Véronique Richard, chanteuse à l'Opéra de Saint-Étienne (Mozart, Puccini, Verdi et bien d'autres — un voyage vocal du lyrique au dramatique). Prix libre au bénéfice du soutien à Gaza." 
+            },
+            { 
+                id: 'e28', 
+                day: '06', 
+                month: 'DEC', 
+                year: 2026,
+                weekLabel: 'Semaine du 30 novembre au 6 décembre 2026',
+                time: '10h00 - 18h30', 
+                title: "Afroneo : Le Salon des Afriques dans le Monde — Cinéma Afro à l'honneur", 
+                type: 'CINÉMA & MASTERCLASS', 
+                place: "Maison des Passages, 44 rue Saint Georges, Lyon 69005", 
+                desc: "Journée dédiée au cinéma afro avec le réalisateur Jean-Claude Barny :\n• 10h00 - 12h30 : Projection du film « Fanon », suivie d'un échange avec son réalisateur Jean-Claude Barny\n• 14h30 - 18h30 : Masterclass — Initiation au cinéma animée par Jean-Claude Barny" 
+            },
+            { 
+                id: 'e29', 
+                day: '06', 
+                month: 'DEC', 
+                year: 2026,
+                weekLabel: 'Semaine du 30 novembre au 6 décembre 2026',
+                time: '18h00', 
+                title: "Projection-débat : « À l'assaut du ciel — Cuba ou la solidarité anti-impérialiste »", 
+                type: 'CINÉ-DÉBAT', 
+                place: "Le Méliès Saint-François, 8 Rue de la Valse, Saint-Étienne", 
+                desc: "Projection-débat organisée par les Jeunes Communistes de la Loire (JC 42), URC Loire, La Brèche et Sainté Populaire !" 
             }
         ];
 
@@ -613,7 +691,7 @@
 
             const itemsHtml = eventsData.slice(0, 8).map(e => {
                 const mNum = monthsNum[e.month.toUpperCase()] || e.month;
-                const timePart = e.time && e.time !== 'Journée' ? ` À ${e.time.toUpperCase()}` : '';
+                const timePart = e.time && e.time !== 'Journée' && e.time !== 'Matin' ? ` À ${e.time.toUpperCase()}` : '';
                 return `<span class="mx-4">✊ ${e.day}/${mNum}${timePart} : ${esc(e.title)} (${esc(e.place)})</span><span class="mx-4">·</span>`;
             }).join('');
 
@@ -712,6 +790,9 @@
                 if (match) {
                     hours = parseInt(match[1], 10) || 9;
                     minutes = parseInt(match[2], 10) || 0;
+                } else if (e.time.toLowerCase() === 'matin') {
+                    hours = 7;
+                    minutes = 0;
                 }
             }
             
@@ -835,25 +916,25 @@
 
                 let currentY = 415;
                 let count = ev.weekEvents.length;
-                let spacing = Math.min(165, Math.floor((1210 - (count * 12)) / count));
+                let spacing = Math.min(180, Math.floor((1210 - (count * 12)) / count));
 
                 ev.weekEvents.forEach((item, idx) => {
                     ctx.fillStyle = '#8d211d';
                     let dateFontSize = count > 8 ? 36 : 44;
                     ctx.font = `bold ${dateFontSize}px monospace`;
-                    ctx.fillText(item.day, 80, currentY + 38);
+                    ctx.fillText(`${item.day} ${item.month}`, 80, currentY + 38);
 
                     ctx.fillStyle = '#fbbf24';
                     ctx.font = 'bold 18px monospace';
-                    ctx.fillText(`🕒 ${item.time}`, 200, currentY + 16);
+                    ctx.fillText(`🕒 ${item.time}`, 260, currentY + 16);
 
                     ctx.fillStyle = '#f4ede4';
                     ctx.font = `bold ${count > 8 ? 20 : 24}px sans-serif`;
-                    ctx.fillText(item.title, 200, currentY + 44, 800);
+                    ctx.fillText(item.title, 260, currentY + 44, 740);
 
                     ctx.fillStyle = 'rgba(244, 237, 228, 0.75)';
                     ctx.font = `${count > 8 ? 17 : 19}px sans-serif`;
-                    ctx.fillText(`📍 ${item.place}`, 200, currentY + 70, 800);
+                    ctx.fillText(`📍 ${item.place}`, 260, currentY + 70, 740);
 
                     currentY += spacing;
 
@@ -1149,7 +1230,7 @@
                         <div>
                             <span class="text-brand-red font-mono text-xs uppercase tracking-widest font-bold">/// Manifestations & Actions</span>
                             <h2 class="font-pancarte text-3xl sm:text-4xl font-extrabold text-brand-cream mt-1">AGENDA DE LA LUTTE</h2>
-                            <p class="text-xs text-brand-cream/70 mt-1">Classé par semaine — mis à jour chaque lundi et jeudi</p>
+                            <p class="text-xs text-brand-cream/70 mt-1">Classé par semaine — les événements passés disparaissent automatiquement chaque jour.</p>
                         </div>
                     </div>
 
