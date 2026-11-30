@@ -97,6 +97,12 @@
         transition: all 0.2s ease;
         width: 100%;
     }
+    .brutal-card-wellness {
+        border: 2px solid #10b981;
+        box-shadow: 4px 4px 0px #065f46;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
     .brutal-btn {
         background-color: #8d211d;
         color: #f4ede4;
@@ -126,6 +132,19 @@
     .brutal-btn-dark:hover {
         transform: translate(-1px, -1px);
         box-shadow: 4px 4px 0px #8d211d;
+    }
+    .brutal-btn-wellness {
+        background-color: #065f46;
+        color: #f4ede4;
+        font-weight: 700;
+        border: 2px solid #34d399;
+        box-shadow: 3px 3px 0px #34d399;
+        transition: all 0.15s ease;
+        word-break: break-word;
+    }
+    .brutal-btn-wellness:hover {
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0px #34d399;
     }
     @keyframes ticker {
         0% { transform: translate3d(0, 0, 0); }
@@ -332,22 +351,22 @@
         </div>
     </div>
 
-    <!-- MODALE : PARTAGER EN STORY INSTAGRAM (DA DU SITE) -->
+    <!-- MODALE : PARTAGER EN STORY INSTAGRAM (DA LUTTE OU BIEN-ÊTRE) -->
     <div id="modal-instagram" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 overflow-y-auto w-full" onclick="if(event.target === this) closeModal('modal-instagram')">
-        <div class="bg-brand-black border-2 border-brand-red max-w-md w-full p-5 md:p-6 brutal-card relative my-auto space-y-4">
+        <div id="insta-modal-box" class="bg-brand-black border-2 border-brand-red max-w-md w-full p-5 md:p-6 brutal-card relative my-auto space-y-4">
             <button onclick="closeModal('modal-instagram')" class="absolute top-3 right-3 text-brand-cream hover:text-brand-red text-2xl p-1">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <span class="text-[9px] font-mono text-brand-red font-bold uppercase tracking-widest">/// Kit de Diffusion Instagram</span>
+            <span id="insta-modal-kicker" class="text-[9px] font-mono text-brand-red font-bold uppercase tracking-widest">/// Kit de Diffusion Instagram</span>
             <h2 class="font-pancarte text-xl font-extrabold text-brand-cream mt-1">PARTAGER EN STORY (9:16)</h2>
             
-            <p class="text-xs text-brand-cream/80 leading-relaxed font-light">
-                Visuel vertical épuré et moderne inspiré de ta DA de référence. Enregistre-le dans ta galerie ou partage-le directement.
+            <p id="insta-modal-subtitle" class="text-xs text-brand-cream/80 leading-relaxed font-light">
+                Visuel vertical épuré au format Story. Enregistre-le dans ta galerie ou partage-le directement.
             </p>
 
             <!-- APERÇU DU VISUEL EN FORMAT STORY (9:16) -->
             <div id="insta-preview-card" class="bg-brand-black border-4 border-brand-red p-4 sm:p-5 text-brand-cream relative overflow-hidden shadow-2xl flex flex-col justify-between mx-auto" style="aspect-ratio: 9/16; max-height: 380px;">
-                <div class="absolute top-0 right-0 bg-brand-red text-white text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-widest">
+                <div id="insta-prev-badge" class="absolute top-0 right-0 bg-brand-red text-white text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-widest">
                     ENSASE EN LUTTE
                 </div>
                 <div class="space-y-1 pt-1">
@@ -358,22 +377,22 @@
                     <h3 id="insta-prev-title" class="font-pancarte text-base sm:text-lg font-extrabold text-brand-cream leading-tight"></h3>
                 </div>
                 <div class="bg-brand-cream/10 border border-brand-cream/20 p-2 space-y-1 text-xs">
-                    <div class="flex items-center gap-2 font-mono text-amber-300">
+                    <div id="insta-prev-time-row" class="flex items-center gap-2 font-mono text-amber-300">
                         <i class="fa-solid fa-clock"></i> <span id="insta-prev-time" class="font-mono"></span>
                     </div>
                     <div class="flex items-center gap-2 text-brand-cream/90">
-                        <i class="fa-solid fa-location-dot text-brand-red"></i> <span id="insta-prev-place"></span>
+                        <i id="insta-prev-loc-icon" class="fa-solid fa-location-dot text-brand-red"></i> <span id="insta-prev-place"></span>
                     </div>
                 </div>
                 <p id="insta-prev-desc" class="text-[10px] text-brand-cream/80 line-clamp-3 font-light leading-relaxed"></p>
                 <div class="pt-2 border-t border-brand-cream/20 flex flex-col text-[10px] font-mono text-brand-cream/90">
-                    <span class="text-amber-300 font-bold">👉 + D'INFOS SUR LE SITE</span>
+                    <span id="insta-prev-cta" class="text-amber-300 font-bold">👉 + D'INFOS SUR LE SITE</span>
                     <span class="text-brand-cream/70">Lien en bio Instagram @ensase_en_lutte</span>
                 </div>
             </div>
 
             <!-- BOUTON ENREGISTRER / PARTAGER NATIVEMENT -->
-            <button onclick="shareOrSaveInstaImage()" class="w-full brutal-btn py-3 text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2">
+            <button id="insta-share-btn" onclick="shareOrSaveInstaImage()" class="w-full brutal-btn py-3 text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2">
                 <i class="fa-solid fa-share-nodes text-base"></i> Enregistrer dans la galerie / Partager
             </button>
 
@@ -449,7 +468,7 @@
         let initialHash = window.location.hash.replace('#', '');
         let currentPage = validTabs.includes(initialHash) ? initialHash : 'accueil';
 
-        // AGENDA COMPLET : Tous les événements sont automatiquement filtrés selon la date du jour
+        // 1. AGENDA MILITANT : Filtré automatiquement selon la date du jour
         const allEventsData = [
             { 
                 id: 'e14', 
@@ -657,14 +676,150 @@
             }
         ];
 
+        // 2. BIEN-ÊTRE & VIE ÉTUDIANTE (Actions Crous de Lyon - Antenne Loire — 100% gratuites)
+        // Séparées des RDV militants, filtrées automatiquement au fil des jours
+        const allWellnessData = [
+            {
+                id: 'w1',
+                day: '01',
+                month: 'DEC',
+                year: 2026,
+                time: '20h00',
+                title: 'Spectacle gratuit : « Lisa », seul en scène',
+                type: 'SPECTACLE · CROUS',
+                place: 'Salle de spectacle de l’Université Jean Monnet (Saint-Étienne)',
+                desc: 'Spectacle gratuit proposé par le Crous de Lyon pour les étudiant·es. Infos et inscriptions sur le portail Crous Saint-Étienne.',
+                isWellness: true
+            },
+            {
+                id: 'w2',
+                day: '02',
+                month: 'DEC',
+                year: 2026,
+                time: 'Midi (Resto U)',
+                title: 'CookEat : Décryptons les emballages et les étiquettes alimentaires',
+                type: 'COOKEAT · SANS INSCRIPTION',
+                place: 'Restaurant CHU Hôpital Nord (Saint-Étienne)',
+                desc: 'Animation cuisine sans inscription proposée par le Crous de Lyon dans ton Resto’ U pour apprendre à décrypter les étiquettes alimentaires.',
+                isWellness: true
+            },
+            {
+                id: 'w3',
+                day: '02',
+                month: 'DEC',
+                year: 2026,
+                time: '20h00',
+                title: 'Calm : Atelier respi zen avec le 102',
+                type: 'BIEN-ÊTRE · CALM',
+                place: 'Roanne (Crous Antenne Loire)',
+                desc: 'Atelier gratuit pour souffler, apprendre à gérer son stress et déconnecter.',
+                isWellness: true
+            },
+            {
+                id: 'w4',
+                day: '03',
+                month: 'DEC',
+                year: 2026,
+                time: '16h30 - 19h30',
+                title: "Calm : Séance d'ostéopathie avec le CIDO",
+                type: 'SANTÉ & BIEN-ÊTRE · CALM',
+                place: 'Saint-Étienne (Crous Antenne Loire)',
+                desc: 'Séance gratuite d’ostéopathie en partenariat avec le CIDO pour relâcher les tensions physiques.',
+                isWellness: true
+            },
+            {
+                id: 'w5',
+                day: '05',
+                month: 'DEC',
+                year: 2026,
+                time: '10h30',
+                title: 'CookEat : Atelier cuisine et repas partagé',
+                type: 'CUISINE & PARTAGE · COOKEAT',
+                place: 'Saint-Étienne (Crous Antenne Loire)',
+                desc: 'Atelier cuisine 100 % gratuit suivi d’un repas convivial partagé entre étudiant·es.',
+                isWellness: true
+            },
+            {
+                id: 'w6',
+                day: '05',
+                month: 'DEC',
+                year: 2026,
+                time: '10h30',
+                title: 'FreeMove : Tournoi / Session Tennis de table',
+                type: 'SPORT · FREEMOVE',
+                place: 'Roanne (Crous Antenne Loire)',
+                desc: 'Session sportive gratuite pour bouger, se défouler et s’amuser entre étudiant·es.',
+                isWellness: true
+            },
+            {
+                id: 'w7',
+                day: '09',
+                month: 'DEC',
+                year: 2026,
+                time: '18h00',
+                title: 'Calm : Séance massage et relaxation',
+                type: 'DÉTENTE · CALM',
+                place: 'Roanne (Crous Antenne Loire)',
+                desc: 'Moment de détente et de relaxation gratuit pour décompresser en fin de journée.',
+                isWellness: true
+            },
+            {
+                id: 'w8',
+                day: '12',
+                month: 'DEC',
+                year: 2026,
+                time: '09h30',
+                title: "CookEat : Petit dej' express !",
+                type: 'CUISINE · COOKEAT',
+                place: 'Saint-Étienne (Crous Antenne Loire)',
+                desc: 'Atelier gratuit pour préparer un petit-déjeuner sain, rapide et gourmand.',
+                isWellness: true
+            },
+            {
+                id: 'w9',
+                day: '12',
+                month: 'DEC',
+                year: 2026,
+                time: '14h00',
+                title: 'FreeMove : Session Volley',
+                type: 'SPORT · FREEMOVE',
+                place: 'Saint-Étienne (Crous Antenne Loire)',
+                desc: 'Après-midi volley gratuit ouvert à tous les niveaux pour bouger et s’amuser.',
+                isWellness: true
+            },
+            {
+                id: 'w10',
+                day: '14',
+                month: 'DEC',
+                year: 2026,
+                time: 'Midi (Resto U)',
+                title: 'CookEat : Manger équilibré pour booster ses révisions !',
+                type: 'COOKEAT · SANS INSCRIPTION',
+                place: 'Restaurant CH Roanne',
+                desc: 'Animation cuisine sans inscription pour faire le plein d’énergie et d’astuces nutrition avant les examens.',
+                isWellness: true
+            },
+            {
+                id: 'w11',
+                day: '17',
+                month: 'DEC',
+                year: 2026,
+                time: '17h00',
+                title: 'CookEat : Atelier cuisine et repas partagé',
+                type: 'CUISINE & PARTAGE · COOKEAT',
+                place: 'Saint-Étienne (Crous Antenne Loire)',
+                desc: 'Atelier cuisine gratuit et repas partagé pour clôturer le mois de décembre ensemble.',
+                isWellness: true
+            }
+        ];
+
         // FILTRAGE AUTOMATIQUE SELON LA DATE DU JOUR
-        // Chaque événement reste visible jusqu'à la fin de sa journée (23h59:59) puis disparaît automatiquement le lendemain
-        function getUpcomingEvents() {
+        function filterUpcoming(list) {
             const monthsMap = { 'JAN': 0, 'FEV': 1, 'MAR': 2, 'AVR': 3, 'MAI': 4, 'JUIN': 5, 'JUIL': 6, 'AOU': 7, 'SEP': 8, 'OCT': 9, 'NOV': 10, 'DEC': 11 };
             const now = new Date();
             const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
 
-            return allEventsData.filter(ev => {
+            return list.filter(ev => {
                 const year = ev.year || 2026;
                 const month = monthsMap[ev.month.toUpperCase()] !== undefined ? monthsMap[ev.month.toUpperCase()] : 10;
                 const day = parseInt(ev.day, 10) || 1;
@@ -673,12 +828,13 @@
             });
         }
 
-        let eventsData = getUpcomingEvents();
+        let eventsData = filterUpcoming(allEventsData);
+        let wellnessData = filterUpcoming(allWellnessData);
 
         const $ = s => document.querySelector(s);
         const esc = s => String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-        // Mise à jour dynamique du bandeau défilant avec les prochains événements actifs uniquement
+        // Mise à jour dynamique du bandeau défilant avec les prochains événements militants actifs uniquement
         function renderTicker() {
             const tickerEl = $('#dynamic-ticker');
             if (!tickerEl) return;
@@ -695,7 +851,6 @@
                 return `<span class="mx-4">✊ ${e.day}/${mNum}${timePart} : ${esc(e.title)} (${esc(e.place)})</span><span class="mx-4">·</span>`;
             }).join('');
 
-            // Dupliqué pour assurer un défilement continu sans coupure
             tickerEl.innerHTML = itemsHtml + itemsHtml;
         }
 
@@ -709,7 +864,8 @@
         }
 
         function setPage(p) {
-            eventsData = getUpcomingEvents();
+            eventsData = filterUpcoming(allEventsData);
+            wellnessData = filterUpcoming(allWellnessData);
             currentPage = p;
             window.location.hash = p;
             render();
@@ -778,6 +934,10 @@
         let activeCalendarEvent = null;
         let activeInstaEvent = null;
 
+        function findAnyEventById(id) {
+            return eventsData.find(item => item.id === id) || wellnessData.find(item => item.id === id);
+        }
+
         function getEventDates(e) {
             const year = e.year || 2026;
             const months = { 'JAN': 0, 'FEV': 1, 'MAR': 2, 'AVR': 3, 'MAI': 4, 'JUIN': 5, 'JUIL': 6, 'AOU': 7, 'SEP': 8, 'OCT': 9, 'NOV': 10, 'DEC': 11 };
@@ -793,6 +953,9 @@
                 } else if (e.time.toLowerCase() === 'matin') {
                     hours = 7;
                     minutes = 0;
+                } else if (e.time.toLowerCase().includes('midi')) {
+                    hours = 12;
+                    minutes = 0;
                 }
             }
             
@@ -802,7 +965,7 @@
         }
 
         window.openCalendarModal = function(eventId) {
-            const ev = eventsData.find(item => item.id === eventId);
+            const ev = findAnyEventById(eventId);
             if (!ev) return;
             activeCalendarEvent = ev;
 
@@ -813,29 +976,77 @@
             openModal('modal-calendar');
         };
 
+        // Applique le thème visuel (Militant Rouge/Noir vs Bien-être Émeraude/Sauge) dans l'aperçu Story
+        function applyInstaPreviewTheme(isWellness) {
+            const box = $('#insta-modal-box');
+            const kicker = $('#insta-modal-kicker');
+            const card = $('#insta-preview-card');
+            const badge = $('#insta-prev-badge');
+            const dateEl = $('#insta-prev-date');
+            const timeRow = $('#insta-prev-time-row');
+            const locIcon = $('#insta-prev-loc-icon');
+            const ctaEl = $('#insta-prev-cta');
+            const shareBtn = $('#insta-share-btn');
+
+            if (isWellness) {
+                box.className = 'bg-[#0b1915] border-2 border-emerald-400 max-w-md w-full p-5 md:p-6 brutal-card-wellness relative my-auto space-y-4';
+                kicker.className = 'text-[9px] font-mono text-emerald-400 font-bold uppercase tracking-widest';
+                kicker.textContent = '/// Kit Diffusion Bien-Être Étudiant';
+                card.className = 'bg-[#0b1915] border-4 border-emerald-400 p-4 sm:p-5 text-brand-cream relative overflow-hidden shadow-2xl flex flex-col justify-between mx-auto';
+                badge.className = 'absolute top-0 right-0 bg-emerald-600 text-white text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-widest';
+                badge.textContent = 'BIEN-ÊTRE ÉTUDIANT';
+                dateEl.className = 'font-mono text-xs text-emerald-300 font-bold uppercase tracking-wider';
+                timeRow.className = 'flex items-center gap-2 font-mono text-emerald-300';
+                locIcon.className = 'fa-solid fa-location-dot text-emerald-400';
+                ctaEl.className = 'text-emerald-300 font-bold';
+                ctaEl.textContent = '🌿 100 % GRATUIT · INFOS & INSCRIPTIONS';
+                shareBtn.className = 'w-full brutal-btn-wellness py-3 text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2';
+            } else {
+                box.className = 'bg-brand-black border-2 border-brand-red max-w-md w-full p-5 md:p-6 brutal-card relative my-auto space-y-4';
+                kicker.className = 'text-[9px] font-mono text-brand-red font-bold uppercase tracking-widest';
+                kicker.textContent = '/// Kit de Diffusion Instagram';
+                card.className = 'bg-brand-black border-4 border-brand-red p-4 sm:p-5 text-brand-cream relative overflow-hidden shadow-2xl flex flex-col justify-between mx-auto';
+                badge.className = 'absolute top-0 right-0 bg-brand-red text-white text-[9px] font-mono font-bold px-2.5 py-1 uppercase tracking-widest';
+                badge.textContent = 'ENSASE EN LUTTE';
+                dateEl.className = 'font-mono text-xs text-brand-red font-bold uppercase tracking-wider';
+                timeRow.className = 'flex items-center gap-2 font-mono text-amber-300';
+                locIcon.className = 'fa-solid fa-location-dot text-brand-red';
+                ctaEl.className = 'text-amber-300 font-bold';
+                ctaEl.textContent = "👉 + D'INFOS SUR LE SITE";
+                shareBtn.className = 'w-full brutal-btn py-3 text-xs uppercase font-bold tracking-wider flex items-center justify-center gap-2';
+            }
+        }
+
         window.openInstagramModal = function(eventId) {
-            const ev = eventsData.find(item => item.id === eventId);
+            const ev = findAnyEventById(eventId);
             if (!ev) return;
             activeInstaEvent = ev;
+            const isWellness = !!ev.isWellness;
 
-            $('#insta-prev-type').textContent = ev.type || 'ACTION';
+            applyInstaPreviewTheme(isWellness);
+
+            $('#insta-prev-type').textContent = ev.type || (isWellness ? 'BIEN-ÊTRE' : 'ACTION');
             $('#insta-prev-date').textContent = `${ev.day} ${ev.month} ${ev.year || 2026}`;
             $('#insta-prev-title').textContent = ev.title;
             $('#insta-prev-time').textContent = ev.time;
             $('#insta-prev-place').textContent = ev.place;
             $('#insta-prev-desc').textContent = ev.desc;
 
-            const caption = `🔥 ${ev.title.toUpperCase()} 🔥\n\n🗓️ Date : ${ev.day} ${ev.month} ${ev.year || 2026} (${ev.time})\n📍 Lieu : ${ev.place}\n\n${ev.desc}\n\n👉 + d'infos et tous les rendez-vous sur le site ! Lien en bio @ensase_en_lutte\n\n---\n#EnsaseEnLutte #SaintEtienne #ArchitectureEnLutte #MobilisationEtudiante #Ensase @ensase_en_lutte`;
+            const caption = isWellness
+                ? `🌿 BIEN-ÊTRE ÉTUDIANT : ${ev.title.toUpperCase()} 🌿\n\n🗓️ Date : ${ev.day} ${ev.month} ${ev.year || 2026} (${ev.time})\n📍 Lieu : ${ev.place}\n\n${ev.desc}\n\n✨ Action 100 % gratuite proposée par le Crous de Lyon (Antenne Loire). Infos & inscriptions en bio @ensase_en_lutte\n\n---\n#BienEtreEtudiant #SaintEtienne #CrousDeLyon #VieEtudiante #Ensase`
+                : `🔥 ${ev.title.toUpperCase()} 🔥\n\n🗓️ Date : ${ev.day} ${ev.month} ${ev.year || 2026} (${ev.time})\n📍 Lieu : ${ev.place}\n\n${ev.desc}\n\n👉 + d'infos et tous les rendez-vous sur le site ! Lien en bio @ensase_en_lutte\n\n---\n#EnsaseEnLutte #SaintEtienne #ArchitectureEnLutte #MobilisationEtudiante #Ensase @ensase_en_lutte`;
             
             $('#insta-caption-text').value = caption;
 
             openModal('modal-instagram');
         };
 
-        // Partager le programme complet de la semaine (uniquement les événements restants de la semaine)
+        // Partager le programme complet de la semaine militante
         window.openWeeklyInstagramModal = function(weekName) {
             const weekEvents = eventsData.filter(e => e.weekLabel === weekName);
             if (weekEvents.length === 0) return;
+
+            applyInstaPreviewTheme(false);
 
             activeInstaEvent = {
                 type: 'PROGRAMME DE LA SEMAINE',
@@ -843,6 +1054,7 @@
                 month: '',
                 year: 2026,
                 isWeekly: true,
+                isWellness: false,
                 weekEvents: weekEvents,
                 title: `PLANNING DE LA SEMAINE`,
                 time: `${weekEvents.length} événements`,
@@ -865,6 +1077,41 @@
             openModal('modal-instagram');
         };
 
+        // Partager tout le programme Bien-être étudiant en format Story dédié
+        window.openWellnessProgramInstagramModal = function() {
+            if (wellnessData.length === 0) return;
+
+            applyInstaPreviewTheme(true);
+
+            activeInstaEvent = {
+                type: 'BIEN-ÊTRE & VIE ÉTUDIANTE',
+                day: 'DÉCEMBRE 2026',
+                month: '',
+                year: 2026,
+                isWeekly: true,
+                isWellness: true,
+                weekEvents: wellnessData,
+                title: 'ACTIONS GRATUITES CROUS',
+                time: `${wellnessData.length} rendez-vous bien-être`,
+                place: 'Saint-Étienne & Roanne',
+                desc: wellnessData.map(e => `• ${e.day} ${e.month} (${e.time}) : ${e.title}`).join('\n')
+            };
+
+            $('#insta-prev-type').textContent = 'BIEN-ÊTRE & VIE ÉTUDIANTE';
+            $('#insta-prev-date').textContent = 'DÉCEMBRE 2026 · 100 % GRATUIT';
+            $('#insta-prev-title').textContent = 'ACTIONS GRATUITES CROUS';
+            $('#insta-prev-time').textContent = `${wellnessData.length} activités (Calm, CookEat, Sport...)`;
+            $('#insta-prev-place').textContent = 'Saint-Étienne & Roanne';
+            $('#insta-prev-desc').textContent = wellnessData.map(e => `• ${e.day} ${e.month} : ${e.title}`).join(' | ');
+
+            const caption = `🌿 PROGRAMME BIEN-ÊTRE ÉTUDIANT — DÉCEMBRE 2026 (100 % GRATUIT) 🌿\n\n` + 
+                wellnessData.map(e => `🗓️ ${e.day} ${e.month} (${e.time}) : ${e.title}\n📍 ${e.place}\n`).join('\n') + 
+                `\n✨ Toutes ces actions sont gratuites et ouvertes aux étudiant·es (Crous de Lyon - Antenne Loire). Retrouve tous les liens d'inscription sur notre site !\n\n---\n#BienEtreEtudiant #SaintEtienne #Roanne #CrousDeLyon #VieEtudiante #Ensase`;
+
+            $('#insta-caption-text').value = caption;
+            openModal('modal-instagram');
+        };
+
         window.copyInstaCaption = function() {
             const textarea = $('#insta-caption-text');
             textarea.select();
@@ -880,6 +1127,14 @@
         window.shareOrSaveInstaImage = function() {
             if (!activeInstaEvent) return;
             const ev = activeInstaEvent;
+            const isWellness = !!ev.isWellness;
+
+            // Palette selon le type d'événement (Bien-être Émeraude/Sauge apaisant vs Lutte Rouge/Noir)
+            const bgColor = isWellness ? '#0b1915' : '#121212';
+            const primaryColor = isWellness ? '#059669' : '#8d211d';
+            const accentColor = isWellness ? '#6ee7b7' : '#fbbf24';
+            const textColor = '#f4ede4';
+            const badgeLabel = isWellness ? 'BIEN-ÊTRE ÉTUDIANT' : 'ENSASE EN LUTTE';
 
             // Canvas HD au format Story Instagram (9:16 -> 1080x1920)
             const canvas = document.createElement('canvas');
@@ -887,54 +1142,60 @@
             canvas.height = 1920;
             const ctx = canvas.getContext('2d');
 
-            // Fond noir élégant et minimaliste
-            ctx.fillStyle = '#121212';
+            // Fond
+            ctx.fillStyle = bgColor;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-            // Cadre rouge discret rappelant la charte
-            ctx.strokeStyle = '#8d211d';
+            // Cadre
+            ctx.strokeStyle = primaryColor;
             ctx.lineWidth = 16;
             ctx.strokeRect(16, 16, canvas.width - 32, canvas.height - 32);
 
-            // Badge supérieur "ENSASE EN LUTTE"
-            ctx.fillStyle = '#8d211d';
-            ctx.fillRect(canvas.width - 400, 100, 320, 60);
-            ctx.fillStyle = '#f4ede4';
-            ctx.font = 'bold 24px monospace';
-            ctx.fillText('ENSASE EN LUTTE', canvas.width - 380, 138);
+            // Badge supérieur
+            ctx.fillStyle = primaryColor;
+            ctx.fillRect(canvas.width - 430, 100, 350, 60);
+            ctx.fillStyle = textColor;
+            ctx.font = 'bold 23px monospace';
+            ctx.fillText(badgeLabel, canvas.width - 405, 138);
 
-            // Si c'est le planning hebdomadaire
+            // Si c'est un programme multi-dates (Semaine militante ou Programme Bien-être)
             if (ev.isWeekly && ev.weekEvents) {
-                ctx.fillStyle = '#f4ede4';
-                ctx.font = 'bold 64px sans-serif';
-                ctx.fillText('PLANNING DE', 80, 240);
-                ctx.fillText('LA SEMAINE', 80, 315);
+                ctx.fillStyle = textColor;
+                ctx.font = 'bold 62px sans-serif';
+                if (isWellness) {
+                    ctx.fillText('BIEN-ÊTRE', 80, 240);
+                    ctx.fillText('ÉTUDIANT', 80, 315);
+                } else {
+                    ctx.fillText('PLANNING DE', 80, 240);
+                    ctx.fillText('LA SEMAINE', 80, 315);
+                }
 
                 ctx.font = 'bold 28px monospace';
-                ctx.fillStyle = '#fbbf24';
+                ctx.fillStyle = accentColor;
                 ctx.fillText(ev.day.toUpperCase(), 80, 370);
 
                 let currentY = 415;
-                let count = ev.weekEvents.length;
-                let spacing = Math.min(180, Math.floor((1210 - (count * 12)) / count));
+                let itemsToDraw = ev.weekEvents.slice(0, 11);
+                let count = itemsToDraw.length;
+                let spacing = Math.min(180, Math.floor((1210 - (count * 10)) / count));
 
-                ev.weekEvents.forEach((item, idx) => {
-                    ctx.fillStyle = '#8d211d';
-                    let dateFontSize = count > 8 ? 36 : 44;
+                itemsToDraw.forEach((item) => {
+                    ctx.fillStyle = isWellness ? '#34d399' : '#8d211d';
+                    let dateFontSize = count > 8 ? 34 : 42;
                     ctx.font = `bold ${dateFontSize}px monospace`;
-                    ctx.fillText(`${item.day} ${item.month}`, 80, currentY + 38);
+                    ctx.fillText(`${item.day} ${item.month}`, 80, currentY + 36);
 
-                    ctx.fillStyle = '#fbbf24';
-                    ctx.font = 'bold 18px monospace';
-                    ctx.fillText(`🕒 ${item.time}`, 260, currentY + 16);
+                    ctx.fillStyle = accentColor;
+                    ctx.font = 'bold 17px monospace';
+                    ctx.fillText(`🕒 ${item.time}`, 255, currentY + 15);
 
-                    ctx.fillStyle = '#f4ede4';
-                    ctx.font = `bold ${count > 8 ? 20 : 24}px sans-serif`;
-                    ctx.fillText(item.title, 260, currentY + 44, 740);
+                    ctx.fillStyle = textColor;
+                    ctx.font = `bold ${count > 8 ? 20 : 23}px sans-serif`;
+                    ctx.fillText(item.title, 255, currentY + 42, 745);
 
                     ctx.fillStyle = 'rgba(244, 237, 228, 0.75)';
-                    ctx.font = `${count > 8 ? 17 : 19}px sans-serif`;
-                    ctx.fillText(`📍 ${item.place}`, 260, currentY + 70, 740);
+                    ctx.font = `${count > 8 ? 16 : 18}px sans-serif`;
+                    ctx.fillText(`📍 ${item.place}`, 255, currentY + 66, 745);
 
                     currentY += spacing;
 
@@ -945,23 +1206,23 @@
                     ctx.lineTo(canvas.width - 80, currentY);
                     ctx.stroke();
 
-                    currentY += 10;
+                    currentY += 8;
                 });
 
             } else {
                 // Story d'un événement unique
-                ctx.fillStyle = '#f4ede4';
-                ctx.fillRect(80, 200, 320, 56);
+                ctx.fillStyle = isWellness ? accentColor : '#f4ede4';
+                ctx.fillRect(80, 200, 420, 56);
                 ctx.fillStyle = '#121212';
-                ctx.font = 'bold 26px monospace';
-                ctx.fillText((ev.type || 'ÉVÉNEMENT').toUpperCase(), 105, 238);
+                ctx.font = 'bold 24px monospace';
+                ctx.fillText((ev.type || 'ÉVÉNEMENT').toUpperCase(), 100, 238);
 
-                ctx.fillStyle = '#8d211d';
+                ctx.fillStyle = isWellness ? '#34d399' : '#8d211d';
                 ctx.font = 'bold 36px monospace';
                 ctx.fillText(`${ev.day} ${ev.month} ${ev.year || 2026}`.toUpperCase(), 80, 310);
 
-                ctx.fillStyle = '#f4ede4';
-                ctx.font = 'bold 64px sans-serif';
+                ctx.fillStyle = textColor;
+                ctx.font = 'bold 62px sans-serif';
                 
                 let words = ev.title.split(' ');
                 let line = '';
@@ -973,7 +1234,7 @@
                     if (ctx.measureText(testLine).width > maxWidth && i > 0) {
                         ctx.fillText(line, 80, y);
                         line = words[i] + ' ';
-                        y += 76;
+                        y += 74;
                     } else {
                         line = testLine;
                     }
@@ -981,18 +1242,18 @@
                 ctx.fillText(line, 80, y);
 
                 y += 45;
-                ctx.fillStyle = 'rgba(244, 237, 228, 0.05)';
+                ctx.fillStyle = 'rgba(244, 237, 228, 0.06)';
                 ctx.fillRect(80, y, 920, 180);
-                ctx.strokeStyle = '#fbbf24';
+                ctx.strokeStyle = accentColor;
                 ctx.lineWidth = 2;
                 ctx.strokeRect(80, y, 920, 180);
 
-                ctx.fillStyle = '#fbbf24';
-                ctx.font = 'bold 36px monospace';
+                ctx.fillStyle = accentColor;
+                ctx.font = 'bold 34px monospace';
                 ctx.fillText(`🕒 ${ev.time}`, 130, y + 65);
 
-                ctx.fillStyle = '#f4ede4';
-                ctx.font = '30px sans-serif';
+                ctx.fillStyle = textColor;
+                ctx.font = '28px sans-serif';
                 ctx.fillText(`📍 ${ev.place}`, 130, y + 130, 820);
 
                 y += 220;
@@ -1019,39 +1280,42 @@
                 });
             }
 
-            // BANDEAU INCITATIF BAS (Lien en bio Instagram)
+            // BANDEAU INCITATIF BAS
             const bannerY = canvas.height - 220;
-            ctx.fillStyle = '#8d211d';
+            ctx.fillStyle = primaryColor;
             ctx.fillRect(80, bannerY, 920, 100);
-            ctx.strokeStyle = '#fbbf24';
+            ctx.strokeStyle = accentColor;
             ctx.lineWidth = 2;
             ctx.strokeRect(80, bannerY, 920, 100);
 
-            ctx.fillStyle = '#fbbf24';
-            ctx.font = 'bold 30px sans-serif';
-            ctx.fillText('👉 + D\'INFOS SUR LE SITE', 110, bannerY + 38);
+            ctx.fillStyle = accentColor;
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillText(isWellness ? '🌿 100 % GRATUIT · INFOS & INSCRIPTIONS' : '👉 + D\'INFOS SUR LE SITE', 110, bannerY + 38);
 
-            ctx.fillStyle = '#f4ede4';
+            ctx.fillStyle = textColor;
             ctx.font = 'bold 24px monospace';
             ctx.fillText('Lien en bio Instagram @ensase_en_lutte', 110, bannerY + 74);
 
             // Footer minimaliste de la Story
-            ctx.fillStyle = 'rgba(244, 237, 228, 0.6)';
+            ctx.fillStyle = 'rgba(244, 237, 228, 0.65)';
             ctx.font = '24px monospace';
             ctx.fillText('@ensase_en_lutte', 80, canvas.height - 60);
-            ctx.fillStyle = '#fbbf24';
+            ctx.fillStyle = accentColor;
             ctx.font = 'bold 24px monospace';
-            ctx.fillText('#SaintEtienne', canvas.width - 260, canvas.height - 60);
+            ctx.fillText(isWellness ? '#BienEtreEtudiant' : '#SaintEtienne', canvas.width - 310, canvas.height - 60);
 
             canvas.toBlob(async (blob) => {
-                const file = new File([blob], `ensase_story_${ev.id || 'semaine'}.png`, { type: 'image/png' });
+                const prefix = isWellness ? 'ensase_bien_etre' : 'ensase_story';
+                const file = new File([blob], `${prefix}_${ev.id || 'programme'}.png`, { type: 'image/png' });
                 
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     try {
                         await navigator.share({
                             files: [file],
                             title: ev.title,
-                            text: `🔥 ${ev.title} — ${ev.day}\n\n👉 + d'infos sur le site ! Lien en bio @ensase_en_lutte`
+                            text: isWellness
+                                ? `🌿 ${ev.title} — ${ev.day} ${ev.month}\n\n✨ Action gratuite Crous · Infos en bio @ensase_en_lutte`
+                                : `🔥 ${ev.title} — ${ev.day}\n\n👉 + d'infos sur le site ! Lien en bio @ensase_en_lutte`
                         });
                         return;
                     } catch (err) {
@@ -1060,7 +1324,7 @@
                 }
 
                 const link = document.createElement('a');
-                link.download = `ensase_story_${ev.id || 'semaine'}.png`;
+                link.download = `${prefix}_${ev.id || 'programme'}.png`;
                 link.href = URL.createObjectURL(blob);
                 link.click();
                 showToast("Story Instagram téléchargée !");
@@ -1113,7 +1377,8 @@
         }
 
         function render() {
-            eventsData = getUpcomingEvents();
+            eventsData = filterUpcoming(allEventsData);
+            wellnessData = filterUpcoming(allWellnessData);
             renderTicker();
             const container = $('#app-content');
             if(currentPage === 'accueil') container.innerHTML = renderAccueil();
@@ -1150,7 +1415,7 @@
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3 px-2">
                         <button onclick="setPage('agenda')" class="brutal-btn px-5 py-3 text-xs uppercase tracking-wider w-full sm:w-auto">
-                            <i class="fa-solid fa-calendar-days mr-2"></i> Agenda de la lutte
+                            <i class="fa-solid fa-calendar-days mr-2"></i> Agenda de la lutte & bien-être
                         </button>
                         <button onclick="setPage('mur')" class="brutal-btn-dark px-5 py-3 text-xs uppercase tracking-wider w-full sm:w-auto text-brand-black">
                             <i class="fa-solid fa-note-sticky mr-2"></i> Le mur d'expression libre
@@ -1236,7 +1501,7 @@
 
                     ${Object.keys(weeksMap).length === 0 ? `
                         <div class="brutal-card bg-brand-black p-6 text-center text-xs text-brand-cream/80 mb-8">
-                            Aucun événement à venir n'est enregistré pour le moment.
+                            Aucun événement militant à venir n'est enregistré pour le moment.
                         </div>
                     ` : Object.entries(weeksMap).map(([weekName, weekEvents]) => `
                         <div class="mb-10 space-y-4">
@@ -1274,6 +1539,90 @@
                             </div>
                         </div>
                     `).join('')}
+
+                    <!-- SECTION SÉPARÉE : BIEN-ÊTRE & VIE ÉTUDIANTE (ACTIONS GRATUITES CROUS DE LYON - ANTENNE LOIRE) -->
+                    <div class="mt-14 pt-8 border-t-2 border-emerald-500/40 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                            <div>
+                                <span class="text-emerald-400 font-mono text-xs uppercase tracking-widest font-bold">/// Hors mobilisation · 100 % gratuit pour les étudiant·es</span>
+                                <h3 class="font-pancarte text-2xl sm:text-3xl font-extrabold text-brand-cream mt-1">
+                                    <i class="fa-solid fa-leaf text-emerald-400 mr-1.5"></i> BIEN-ÊTRE & VIE ÉTUDIANTE
+                                </h3>
+                                <p class="text-xs text-brand-cream/75 mt-1">Actions gratuites déployées par le Crous de Lyon (Antenne Loire — Saint-Étienne & Roanne) en décembre 2026 : détente, ostéo, sport, cuisine et culture.</p>
+                            </div>
+                            ${wellnessData.length > 0 ? `
+                                <button onclick="openWellnessProgramInstagramModal()" class="text-xs bg-emerald-800 text-brand-cream font-bold px-3.5 py-2 border border-emerald-300 hover:bg-emerald-700 flex items-center gap-1.5 w-fit shrink-0">
+                                    <i class="fa-brands fa-instagram"></i> Partager le programme bien-être en story
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        ${wellnessData.length === 0 ? `
+                            <div class="brutal-card-wellness bg-[#0b1915] p-6 text-center text-xs text-brand-cream/80">
+                                Aucune activité bien-être à venir pour le moment.
+                            </div>
+                        ` : `
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                ${wellnessData.map(w => `
+                                    <div class="brutal-card-wellness bg-[#0b1915] p-4 flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex justify-between items-start mb-3 gap-2">
+                                                <span class="bg-emerald-700 text-white text-[10px] font-mono font-bold px-2 py-0.5 uppercase shrink-0">${w.day} ${w.month} · ${w.time}</span>
+                                                <span class="text-[9px] bg-emerald-400/10 text-emerald-200 px-2 py-0.5 border border-emerald-400/30 text-right">${w.place}</span>
+                                            </div>
+                                            <h4 class="font-pancarte text-base font-bold text-brand-cream mb-1.5">${esc(w.title)}</h4>
+                                            <p class="text-xs text-brand-cream/80 mb-3 leading-relaxed whitespace-pre-line">${esc(w.desc)}</p>
+                                        </div>
+                                        <div class="pt-3 border-t border-emerald-400/20 flex justify-between items-center">
+                                            <span class="text-[9px] font-mono text-emerald-400 font-semibold">${w.type}</span>
+                                            <div class="flex items-center gap-2">
+                                                <button onclick="openInstagramModal('${w.id}')" class="text-xs bg-emerald-700 text-brand-cream font-bold px-2.5 py-1 border border-emerald-300 hover:bg-emerald-600 flex items-center">
+                                                    <i class="fa-brands fa-instagram mr-1"></i> Story bien-être
+                                                </button>
+                                                <button onclick="openCalendarModal('${w.id}')" class="text-xs bg-brand-cream text-brand-black font-bold px-2.5 py-1 border border-emerald-500 hover:bg-white flex items-center">
+                                                    <i class="fa-solid fa-plus mr-1"></i> Agenda
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `}
+
+                        <!-- RESSOURCES & APPELS À PROJETS ÉTUDIANTS (CROUS & SANTÉ MENTALE) -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+                            <div class="brutal-card-wellness bg-[#0b1915] p-4 space-y-2 text-xs">
+                                <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">/// Santé mentale étudiante</div>
+                                <h4 class="font-pancarte text-sm text-brand-cream">NOUVEAU SITE NATIONAL</h4>
+                                <p class="text-brand-cream/80 font-light leading-relaxed">
+                                    Le ministère lance un portail dédié pour comprendre ce que tu traverses, identifier les ressources et mobiliser les services adaptés.
+                                </p>
+                                <a href="https://www.santementale.etudiant.gouv.fr" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-300 font-bold underline pt-1">
+                                    santementale.etudiant.gouv.fr ↗
+                                </a>
+                            </div>
+
+                            <div class="brutal-card-wellness bg-[#0b1915] p-4 space-y-2 text-xs">
+                                <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">/// Création étudiante</div>
+                                <h4 class="font-pancarte text-sm text-brand-cream">CONCOURS CULTURELS CROUS</h4>
+                                <p class="text-brand-cream/80 font-light leading-relaxed">
+                                    4 concours libres (musique, théâtre, danse, jeux de société) et 4 autour du thème <em>« Une minute avant... »</em> (photo, BD, film court, nouvelle). Jusqu’à 2 000 € de prix.
+                                </p>
+                                <a href="https://www.crous-lyon.fr" target="_blank" rel="noopener noreferrer" class="inline-block text-emerald-300 font-bold underline pt-1">
+                                    Infos sur crous-lyon.fr ↗
+                                </a>
+                            </div>
+
+                            <div class="brutal-card-wellness bg-[#0b1915] p-4 space-y-2 text-xs">
+                                <div class="text-[10px] font-mono text-emerald-400 font-bold uppercase">/// Financement de projets</div>
+                                <h4 class="font-pancarte text-sm text-brand-cream">PROCHAINES COMMISSIONS CVEC</h4>
+                                <ul class="text-brand-cream/80 font-light space-y-1 leading-relaxed">
+                                    <li>• Budget <strong>&lt; 5 000 € TTC</strong> : commission le <strong>3 fév. 2027</strong> (dossier avant le 26 janv. minuit)</li>
+                                    <li>• Budget <strong>&gt; 5 000 € TTC</strong> : commission le <strong>5 fév. 2027</strong> (dossier avant le 21 janv. minuit)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
                     <!-- LIEN VERS LE PLANNING OFFICIEL EENSASE -->
                     <div class="bg-brand-black border-2 border-brand-red p-4 brutal-card flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs mt-8">
@@ -1457,8 +1806,9 @@
         render();
         updateNavActive();
         setInterval(() => {
-            const updated = getUpcomingEvents();
-            if (updated.length !== eventsData.length) {
+            const updatedEvents = filterUpcoming(allEventsData);
+            const updatedWellness = filterUpcoming(allWellnessData);
+            if (updatedEvents.length !== eventsData.length || updatedWellness.length !== wellnessData.length) {
                 render();
             }
         }, 60000);
